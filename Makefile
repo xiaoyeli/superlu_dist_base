@@ -14,7 +14,7 @@ TGTEXM 	= ./NEXT/EXAMPLE
 TGTF90 	= ./NEXT/FORTRAN
 
 #all: single
-all: single double dcomplex
+all: single double scomplex dcomplex
 
 single:	\
 	$(TGTSRC)/slustruct_gpu.h \
@@ -877,3 +877,291 @@ $(TGTSRC)/pzgstrs_perm_cuda.cu: $(SRC)/pxgstrs_perm_cuda.cu.base
 	extract -b $? -o $@ precision=dcomplex
 $(TGTSRC)/pzgstrs_perm_cuda.hip.cpp: $(SRC)/pxgstrs_perm_cuda.hip.cpp.base
 	extract -b $? -o $@ precision=dcomplex
+
+scomplex: \
+	$(TGTSRC)/clustruct_gpu.h \
+	$(TGTSRC)/csuperlu_gpu.cu \
+	$(TGTSRC)/superlu_cdefs.h \
+	$(TGTSRC)/pcgstrf.c \
+	$(TGTSRC)/cstatic_schedule.c \
+	$(TGTSRC)/pcgstrf2.c \
+	$(TGTSRC)/cscatter.c \
+	$(TGTSRC)/clook_ahead_update.c \
+	$(TGTSRC)/cSchCompUdt-2Ddynamic.c \
+	$(TGTSRC)/cSchCompUdt-gpu.c \
+	$(TGTSRC)/pcgssvx_ABglobal.c \
+	$(TGTSRC)/pcgstrs_Bglobal.c \
+	$(TGTSRC)/pcgsrfs_ABXglobal.c \
+	$(TGTSRC)/pcgsmv_AXglobal.c \
+	$(TGTSRC)/pcgstrs_lsum.c \
+	$(TGTSRC)/pcgstrs1.c \
+	$(TGTSRC)/pcgssvx.c \
+	$(TGTSRC)/pcgstrs.c \
+	$(TGTSRC)/cdistribute.c \
+	$(TGTSRC)/pcdistribute.c \
+	$(TGTSRC)/pcdistribute-aux3d.c \
+	$(TGTSRC)/pcsymbfact_distdata.c \
+	$(TGTSRC)/clangs_dist.c \
+	$(TGTSRC)/cgsequ_dist.c \
+	$(TGTSRC)/claqgs_dist.c \
+	$(TGTSRC)/pclangs.c \
+	$(TGTSRC)/pcgsequ.c \
+	$(TGTSRC)/pclaqgs.c \
+	$(TGTSRC)/pcutil.c \
+	$(TGTSRC)/pcgsrfs.c \
+	$(TGTSRC)/pcgsmv.c \
+	$(TGTSRC)/cldperm_dist.c \
+	$(TGTSRC)/cutil_dist.c \
+	$(TGTSRC)/pcGetDiagU.c \
+	$(TGTSRC)/cmyblas2_dist.c \
+	$(TGTSRC)/csp_blas2_dist.c \
+	$(TGTSRC)/csp_blas3_dist.c \
+	$(TGTSRC)/creadhb.c \
+	$(TGTSRC)/creadrb.c \
+	$(TGTSRC)/creadtriple.c \
+	$(TGTSRC)/creadtriple_noheader.c \
+	$(TGTSRC)/creadMM.c \
+	$(TGTSRC)/cmemory_dist.c \
+	$(TGTEXM)/pcdrive_ABglobal.c \
+	$(TGTEXM)/pcdrive1_ABglobal.c \
+	$(TGTEXM)/pcdrive2_ABglobal.c \
+	$(TGTEXM)/pcdrive3_ABglobal.c \
+	$(TGTEXM)/pcdrive4_ABglobal.c \
+	$(TGTEXM)/pcdrive.c \
+	$(TGTEXM)/pcdrive1.c \
+	$(TGTEXM)/pcdrive2.c \
+	$(TGTEXM)/pcdrive3.c \
+	$(TGTEXM)/pcdrive4.c \
+	$(TGTEXM)/ccreate_matrix.c \
+	$(TGTEXM)/ccreate_matrix3d.c \
+	$(TGTEXM)/ccreate_matrix_perturbed.c \
+	$(TGTF90)/f_pcdrive.F90 \
+	$(TGTF90)/f_pcdrive3d.F90 \
+	$(TGTF90)/superlu_c2f_cwrap.c \
+	$(TGTF90)/c2f_ccreate_matrix_x_b.c \
+	$(TGTTST)/pctest.c \
+	$(TGTTST)/pccompute_resid.c \
+	$(TGTEXM)/pcdrive3d.c \
+	$(TGTEXM)/pcdrive3d1.c \
+	$(TGTEXM)/pcdrive3d2.c \
+	$(TGTEXM)/pcdrive3d3.c \
+	$(TGTEXM)/pcdrive3d_vbatch.c \
+	$(TGTEXM)/pcdrive3d_vbatch2.c \
+	$(TGTEXM)/pcdrive3d_block_diag.c \
+	$(TGTSRC)/cscatter3d.c \
+	$(TGTSRC)/cgather.c \
+	$(TGTSRC)/pc3dcomm.c \
+	$(TGTSRC)/ctrfAux.c \
+	$(TGTSRC)/ccommunication_aux.c \
+	$(TGTSRC)/ctrfCommWrapper.c \
+	$(TGTSRC)/ctreeFactorization.c \
+	$(TGTSRC)/ctreeFactorizationGPU.c \
+	$(TGTSRC)/pcgstrf3d.c \
+	$(TGTSRC)/pcgstrs3d.c \
+	$(TGTSRC)/pcgssvx3d.c \
+	$(TGTSRC)/cnrformat_loc3d.c \
+	$(TGTSRC)/csuperlu_blas.c \
+	$(TGTSRC)/c_c2cpp_GetHWPM.cpp \
+	$(TGTSRC)/cssvx3dAux.c \
+	$(TGTSRC)/c3DPartition.c \
+	$(TGTSRC)/pcgssvx3d_csc_batch.c \
+	$(TGTSRC)/cequil_batch.c \
+	$(TGTSRC)/cpivot_batch.c \
+	$(TGTSRC)/pcgstrs_lsum_cuda.cu \
+	$(TGTSRC)/pcgssvx3d_csc_vbatch.c \
+	$(TGTSRC)/cequil_vbatch.c \
+	$(TGTSRC)/cpivot_vbatch.c \
+	$(TGTSRC)/pcgmres.c \
+	$(TGTSRC)/pcgstrs_perm_cuda.cu \
+	$(TGTSRC)/pcgstrs_perm_cuda.hip.cpp \
+
+$(TGTSRC)/clustruct_gpu.h:	$(SRC)/xlustruct_gpu.h.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/csuperlu_gpu.cu:	$(SRC)/xsuperlu_gpu.cu.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/superlu_cdefs.h:	$(SRC)/superlu_xdefs.h.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgstrf.c:	$(SRC)/pxgstrf.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cstatic_schedule.c:	$(SRC)/xstatic_schedule.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgstrf2.c:	$(SRC)/pxgstrf2.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cscatter.c:	$(SRC)/xscatter.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cscatter3d.c:	$(SRC)/xscatter3d.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/clook_ahead_update.c:	$(SRC)/xlook_ahead_update.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cSchCompUdt-2Ddynamic.c: $(SRC)/xSchCompUdt-2Ddynamic.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cSchCompUdt-gpu.c:	$(SRC)/xSchCompUdt-gpu.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgssvx_ABglobal.c:	$(SRC)/pxgssvx_ABglobal.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgstrs_Bglobal.c:	$(SRC)/pxgstrs_Bglobal.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgsrfs_ABXglobal.c:	$(SRC)/pxgsrfs_ABXglobal.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgsmv_AXglobal.c:	$(SRC)/pxgsmv_AXglobal.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgstrs_lsum.c:	$(SRC)/pxgstrs_lsum.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgstrs1.c:	$(SRC)/pxgstrs1.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgssvx.c:	$(SRC)/pxgssvx.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgstrs.c:	$(SRC)/pxgstrs.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cdistribute.c:	$(SRC)/xdistribute.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcdistribute.c:	$(SRC)/pxdistribute.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcdistribute-aux3d.c:	$(SRC)/pxdistribute-aux3d.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcsymbfact_distdata.c: $(SRC)/pxsymbfact_distdata.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/clangs_dist.c:	$(SRC)/xlangs_dist.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cgsequ_dist.c:	$(SRC)/xgsequ_dist.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/claqgs_dist.c:	$(SRC)/xlaqgs_dist.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pclangs.c:	$(SRC)/pxlangs.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgsequ.c:	$(SRC)/pxgsequ.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pclaqgs.c:	$(SRC)/pxlaqgs.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcutil.c:	$(SRC)/pxutil.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgsrfs.c:	$(SRC)/pxgsrfs.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgsmv.c:	$(SRC)/pxgsmv.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cutil_dist.c:	$(SRC)/xutil_dist.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cldperm_dist.c: $(SRC)/xldperm_dist.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cmyblas2_dist.c:	$(SRC)/xmyblas2_dist.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/csp_blas2_dist.c:	$(SRC)/xsp_blas2_dist.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/csp_blas3_dist.c:	$(SRC)/xsp_blas3_dist.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/creadhb.c:	$(SRC)/xreadhb.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/creadrb.c:	$(SRC)/xreadrb.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/creadtriple.c:	$(SRC)/xreadtriple.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/creadtriple_noheader.c:	$(SRC)/xreadtriple_noheader.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcGetDiagU.c: $(SRC)/pxGetDiagU.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/creadMM.c:	$(SRC)/xreadMM.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cmemory_dist.c: $(SRC)/xmemory_dist.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cgather.c: $(SRC)/xgather.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pc3dcomm.c: $(SRC)/px3dcomm.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/ctrfAux.c: $(SRC)/xtrfAux.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/ccommunication_aux.c: $(SRC)/xcommunication_aux.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/ctrfCommWrapper.c: $(SRC)/xtrfCommWrapper.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/ctreeFactorization.c: $(SRC)/xtreeFactorization.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/ctreeFactorizationGPU.c: $(SRC)/xtreeFactorizationGPU.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgstrf3d.c: $(SRC)/pxgstrf3d.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgstrs3d.c: $(SRC)/pxgstrs3d.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cnrformat_loc3d.c: $(SRC)/xnrformat_loc3d.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgssvx3d.c: $(SRC)/pxgssvx3d.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/csuperlu_blas.c:	$(SRC)/xsuperlu_blas.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive_ABglobal.c:	$(EXM)/pxdrive_ABglobal.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive1_ABglobal.c:	$(EXM)/pxdrive1_ABglobal.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive2_ABglobal.c:	$(EXM)/pxdrive2_ABglobal.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive3_ABglobal.c:	$(EXM)/pxdrive3_ABglobal.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive4_ABglobal.c:	$(EXM)/pxdrive4_ABglobal.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive.c:	$(EXM)/pxdrive.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive1.c:	$(EXM)/pxdrive1.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive2.c:	$(EXM)/pxdrive2.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive3.c:	$(EXM)/pxdrive3.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive4.c:	$(EXM)/pxdrive4.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive3d.c:	$(EXM)/pxdrive3d.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive3d1.c:	$(EXM)/pxdrive3d1.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive3d2.c:	$(EXM)/pxdrive3d2.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive3d3.c:	$(EXM)/pxdrive3d3.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive3d_vbatch.c:	$(EXM)/pxdrive3d_vbatch.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive3d_vbatch2.c:	$(EXM)/pxdrive3d_vbatch2.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/pcdrive3d_block_diag.c:	$(EXM)/pxdrive3d_block_diag.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/ccreate_matrix.c: $(EXM)/xcreate_matrix.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/ccreate_matrix3d.c: $(EXM)/xcreate_matrix3d.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTEXM)/ccreate_matrix_perturbed.c: $(EXM)/xcreate_matrix_perturbed.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTF90)/f_pcdrive.F90: $(F90)/f_pxdrive.F90.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTF90)/f_pcdrive3d.F90: $(F90)/f_pxdrive3d.F90.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTF90)/superlu_c2f_cwrap.c: $(F90)/superlu_c2f_xwrap.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTF90)/c2f_ccreate_matrix_x_b.c: $(F90)/c2f_xcreate_matrix_x_b.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTTST)/pctest.c:	$(TST)/pxtest.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTTST)/pccompute_resid.c:	$(TST)/pxcompute_resid.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/c_c2cpp_GetHWPM.cpp:	$(SRC)/x_c2cpp_GetHWPM.cpp.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cssvx3dAux.c:	$(SRC)/xssvx3dAux.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/c3DPartition.c:	$(SRC)/x3DPartition.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgssvx3d_csc_batch.c: $(SRC)/pxgssvx3d_csc_batch.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cequil_batch.c: $(SRC)/xequil_batch.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cpivot_batch.c: $(SRC)/xpivot_batch.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgstrs_lsum_cuda.cu: $(SRC)/pxgstrs_lsum_cuda.cu.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgssvx3d_csc_vbatch.c: $(SRC)/pxgssvx3d_csc_vbatch.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cequil_vbatch.c: $(SRC)/xequil_vbatch.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/cpivot_vbatch.c: $(SRC)/xpivot_vbatch.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgmres.c: $(SRC)/pxgmres.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgstrs_perm_cuda.cu: $(SRC)/pxgstrs_perm_cuda.cu.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcgstrs_perm_cuda.hip.cpp: $(SRC)/pxgstrs_perm_cuda.hip.cpp.base
+	extract -b $? -o $@ precision=scomplex
