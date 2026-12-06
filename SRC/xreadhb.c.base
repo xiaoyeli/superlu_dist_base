@@ -21,7 +21,7 @@ at the top-level directory.
 @precision SINGLE DOUBLE
 #include <math.h>
 @precision SCOMPLEX DCOMPLEX
-#include "dcomplex.h"
+#include "@(mod_pre)complex.h"
 @precision !
 #include <stdio.h>
 #include <stdlib.h>
