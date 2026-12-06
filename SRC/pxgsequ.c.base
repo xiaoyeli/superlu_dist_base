@@ -136,7 +136,7 @@ p@(pre)gsequ(SuperMatrix *A, @(mod_type) *r, @(mod_type) *c, @(mod_type) *rowcnd
 @precision SINGLE DOUBLE
 	    r[irow] = SUPERLU_MAX( r[irow], fabs(Aval[j]) );
 @precision SCOMPLEX DCOMPLEX
-            r[irow] = SUPERLU_MAX( r[irow], slud_z_abs1(&Aval[j]) );
+            r[irow] = SUPERLU_MAX( r[irow], slud_@(pre)_abs1(&Aval[j]) );
 @precision !
 	++irow;
     }
@@ -186,7 +186,7 @@ p@(pre)gsequ(SuperMatrix *A, @(mod_type) *r, @(mod_type) *c, @(mod_type) *rowcnd
 @precision SINGLE DOUBLE
 	    c[jcol] = SUPERLU_MAX( c[jcol], fabs(Aval[j]) * r[irow] );
 @precision SCOMPLEX DCOMPLEX
-	    c[jcol] = SUPERLU_MAX( c[jcol], slud_z_abs1(&Aval[j]) * r[irow] );
+	    c[jcol] = SUPERLU_MAX( c[jcol], slud_@(pre)_abs1(&Aval[j]) * r[irow] );
 @precision !
 	}
 	++irow;

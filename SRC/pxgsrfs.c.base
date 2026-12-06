@@ -218,7 +218,7 @@ p@(pre)gsrfs(superlu_dist_options_t *options, int_t n,
 @precision SINGLE DOUBLE
 	    for (i = 0; i < m_loc; ++i) R[i] = B_col[i] - ax[i];
 @precision SCOMPLEX DCOMPLEX
-	    for (i = 0; i < m_loc; ++i) z_sub(&R[i], &B_col[i], &ax[i]);
+	    for (i = 0; i < m_loc; ++i) @(pre)_sub(&R[i], &B_col[i], &ax[i]);
 @precision !
 
 	    /* Compute abs(op(A))*abs(X) + abs(B), stored in temp[]. */
@@ -227,7 +227,7 @@ p@(pre)gsrfs(superlu_dist_options_t *options, int_t n,
 	    for (i = 0; i < m_loc; ++i) temp[i] += fabs(B_col[i]);
 @precision SCOMPLEX DCOMPLEX
             /* NOTE: rtemp is aliased to temp */
-	    for (i = 0; i < m_loc; ++i) rtemp[i] += slud_z_abs1(&B_col[i]);
+	    for (i = 0; i < m_loc; ++i) rtemp[i] += slud_@(pre)_abs1(&B_col[i]);
 @precision !
 
 	    s = 0.0;
@@ -242,9 +242,9 @@ p@(pre)gsrfs(superlu_dist_options_t *options, int_t n,
                 }
 @precision SCOMPLEX DCOMPLEX
 		if ( rtemp[i] > safe2 ) {
-		    s = SUPERLU_MAX(s, slud_z_abs1(&R[i]) / rtemp[i]);
+		    s = SUPERLU_MAX(s, slud_@(pre)_abs1(&R[i]) / rtemp[i]);
 		} else if ( rtemp[i] != 0.0 ) {
-		    s = SUPERLU_MAX(s, (safe1 + slud_z_abs1(&R[i])) / rtemp[i]);
+		    s = SUPERLU_MAX(s, (safe1 + slud_@(pre)_abs1(&R[i])) / rtemp[i]);
                 }
 @precision !
                 /* If temp[i] is exactly 0.0 (computed by PxGSMV), then
@@ -488,7 +488,7 @@ if (!grid3d->zscp.Iam){
 @precision SINGLE DOUBLE
 	    for (i = 0; i < m_loc; ++i) R[i] = B_col[i] - ax[i];
 @precision SCOMPLEX DCOMPLEX
-	    for (i = 0; i < m_loc; ++i) z_sub(&R[i], &B_col[i], &ax[i]);
+	    for (i = 0; i < m_loc; ++i) @(pre)_sub(&R[i], &B_col[i], &ax[i]);
 @precision !
 
 	    /* Compute abs(op(A))*abs(X) + abs(B), stored in temp[]. */
@@ -497,7 +497,7 @@ if (!grid3d->zscp.Iam){
 	    for (i = 0; i < m_loc; ++i) temp[i] += fabs(B_col[i]);
 @precision SCOMPLEX DCOMPLEX
             /* NOTE: rtemp is aliased to temp */
-	    for (i = 0; i < m_loc; ++i) rtemp[i] += slud_z_abs1(&B_col[i]);
+	    for (i = 0; i < m_loc; ++i) rtemp[i] += slud_@(pre)_abs1(&B_col[i]);
 @precision !
 
 	    s = 0.0;
@@ -512,9 +512,9 @@ if (!grid3d->zscp.Iam){
                 }
 @precision SCOMPLEX DCOMPLEX
 		if ( rtemp[i] > safe2 ) {
-		    s = SUPERLU_MAX(s, slud_z_abs1(&R[i]) / rtemp[i]);
+		    s = SUPERLU_MAX(s, slud_@(pre)_abs1(&R[i]) / rtemp[i]);
 		} else if ( rtemp[i] != 0.0 ) {
-		    s = SUPERLU_MAX(s, (safe1 + slud_z_abs1(&R[i])) / rtemp[i]);
+		    s = SUPERLU_MAX(s, (safe1 + slud_@(pre)_abs1(&R[i])) / rtemp[i]);
                 }
 @precision !
                 /* If temp[i] is exactly 0.0 (computed by PxGSMV), then

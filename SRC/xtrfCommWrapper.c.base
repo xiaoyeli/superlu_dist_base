@@ -124,7 +124,7 @@ int_t @(pre)LPanelTrSolve( int_t k,   int* factored_L,
 @precision SINGLE DOUBLE
     double alpha = 1.0;
 @precision SCOMPLEX DCOMPLEX
-    doublecomplex alpha = {1.0, 0.0};
+    @(type) alpha = {1.0, 0.0};
 @precision !
     Glu_persist_t *Glu_persist = LUstruct->Glu_persist;
     @(pre)LocalLU_t *Llu = LUstruct->Llu;

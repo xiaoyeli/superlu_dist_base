@@ -908,19 +908,19 @@ p@(pre)gssvx(superlu_dist_options_t *options, SuperMatrix *A,
 @precision SINGLE DOUBLE
 				        dmin = SUPERLU_MIN(dmin, fabs(a[i]));
 @precision SCOMPLEX DCOMPLEX
-			                dmin = SUPERLU_MIN(dmin, slud_z_abs1(&a[i]));
+			                dmin = SUPERLU_MIN(dmin, slud_@(pre)_abs1(&a[i]));
 @precision !
 			              else if ( job == 4 )
 @precision SINGLE DOUBLE
 				        dsum += fabs(a[i]);
 @precision SCOMPLEX DCOMPLEX
-				        dsum += slud_z_abs1(&a[i]);
+				        dsum += slud_@(pre)_abs1(&a[i]);
 @precision !
 			              else if ( job == 5 )
 @precision SINGLE DOUBLE
 				        dprod *= fabs(a[i]);
 @precision SCOMPLEX DCOMPLEX
-				        dprod *= slud_z_abs1(&a[i]);
+				        dprod *= slud_@(pre)_abs1(&a[i]);
 @precision !
 			            }
 #endif
@@ -1324,7 +1324,7 @@ p@(pre)gssvx(superlu_dist_options_t *options, SuperMatrix *A,
 	asum.i=0.0;
     for (i = 0; i < Astore->m_loc; ++i) {
         for (j = Astore->rowptr[i]; j < Astore->rowptr[i+1]; ++j) {
-		z_add(&asum,&asum,&nzval_a[j]);
+		@(pre)_add(&asum,&asum,&nzval_a[j]);
 	}
     }
 @precision !
@@ -1360,7 +1360,7 @@ p@(pre)gssvx(superlu_dist_options_t *options, SuperMatrix *A,
 			nsupr = lsub[1];
 			for (j=0; j<knsupc; ++j)
 				for (i = 0; i < nsupr; ++i)
-					z_add(&lsum,&lsum,&lusup[j*nsupr+i]);
+					@(pre)_add(&lsum,&lsum,&lusup[j*nsupr+i]);
 		}
 	}
 @precision !

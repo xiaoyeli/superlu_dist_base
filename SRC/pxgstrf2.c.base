@@ -223,7 +223,7 @@ p@(pre)gstrf2_trsm
                 if (fabs (lusup[i]) < thresh) {  /* Diagonal */
 @precision SCOMPLEX DCOMPLEX
            if ( options->ReplaceTinyPivot == YES ) {
-                if ( slud_z_abs1(&lusup[i]) < thresh ) { /* Diagonal */
+                if ( slud_@(pre)_abs1(&lusup[i]) < thresh ) { /* Diagonal */
 @precision !
 
 #if ( PRNTlevel>=2 )
@@ -234,7 +234,7 @@ p@(pre)gstrf2_trsm
 @precision SINGLE DOUBLE
                     if (lusup[i] < 0)  lusup[i] = -thresh;
                     else  lusup[i] = thresh;
-@precision SCOMPEX DCOMPLEX
+@precision SCOMPLEX DCOMPLEX
                     if ( lusup[i].r < 0 ) lusup[i].r = -thresh;
                     else lusup[i].r = thresh;
                     lusup[i].i = 0.0;
@@ -272,9 +272,9 @@ p@(pre)gstrf2_trsm
 		    lusup[i] *= temp;
                 stat->ops[FACT] += nsupc - j - 1;
 @precision SCOMPLEX DCOMPLEX
-                slud_z_div(&temp, &one, &ujrow[0]);
+                slud_@(pre)_div(&temp, &one, &ujrow[0]);
                 for (i = luptr + 1; i < luptr - j + nsupc; ++i)
-                    zz_mult(&lusup[i], &lusup[i], &temp);
+                    @(pre)@(pre)_mult(&lusup[i], &lusup[i], &temp);
                 stat->ops[FACT] += 6*(nsupc-j-1) + 10;
 @precision !
             }
@@ -480,7 +480,7 @@ void @(pre)gstrf2(int_t k, @(type)* diagBlk, int_t LDA, @(type)* BlockUfactor, i
         @precision SINGLE DOUBLE
             if (fabs(diagBlk[i]) < thresh)
         @precision SCOMPLEX DCOMPLEX
-            if (slud_z_abs1(&diagBlk[i]) < thresh)
+            if (slud_@(pre)_abs1(&diagBlk[i]) < thresh)
         @precision !
             { /* Diagonal */
 
@@ -538,9 +538,9 @@ void @(pre)gstrf2(int_t k, @(type)* diagBlk, int_t LDA, @(type)* BlockUfactor, i
                 diagBlk[i] *= temp;
             stat->ops[FACT] += nsupc - j - 1;
 @precision SCOMPLEX DCOMPLEX
-            slud_z_div(&temp, &one, &ujrow[0]);
+            slud_@(pre)_div(&temp, &one, &ujrow[0]);
             for (i = luptr + 1; i < luptr - j + nsupc; ++i)
-                zz_mult(&diagBlk[i], &diagBlk[i], &temp);
+                @(pre)@(pre)_mult(&diagBlk[i], &diagBlk[i], &temp);
             stat->ops[FACT] += 6*(nsupc-j-1) + 10;
 @precision !
         }
@@ -632,7 +632,7 @@ void Local_@(PRE)gstrf2(superlu_dist_options_t *options, int_t k, double thresh,
             if (fabs (lusup[i]) < thresh) {  /* Diagonal */
 @precision SCOMPLEX DCOMPLEX
             if ( options->ReplaceTinyPivot == YES ) {
-                if ( slud_z_abs1(&lusup[i]) < thresh &&
+                if ( slud_@(pre)_abs1(&lusup[i]) < thresh &&
 		     lusup[i].r != 0.0 && lusup[i].i != 0.0 ) { /* Diagonal */
 @precision !
 
@@ -680,9 +680,9 @@ void Local_@(PRE)gstrf2(superlu_dist_options_t *options, int_t k, double thresh,
                 lusup[i] *= temp;
             stat->ops[FACT] += nsupc - j - 1;
 @precision SCOMPLEX DCOMPLEX
-            slud_z_div(&temp, &one, &ujrow[0]);
+            slud_@(pre)_div(&temp, &one, &ujrow[0]);
             for (i = luptr + 1; i < luptr - j + nsupc; ++i)
-                zz_mult(&lusup[i], &lusup[i], &temp);
+                @(pre)@(pre)_mult(&lusup[i], &lusup[i], &temp);
             stat->ops[FACT] += 6*(nsupc-j-1) + 10;
 @precision !
         }
@@ -875,7 +875,7 @@ int_t @(pre)Trs2_GatherU(int_t iukp, int_t rukp, int_t klst,
 @precision SINGLE DOUBLE
     double zero = 0.0;
 @precision SCOMPLEX DCOMPLEX
-    doublecomplex zero = {0.0, 0.0};
+    @(type) zero = {0.0, 0.0};
 @precision !
     int_t ncols = 0;
     for (int_t jj = iukp; jj < iukp + nsupc; ++jj)

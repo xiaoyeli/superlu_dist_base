@@ -182,7 +182,7 @@ static void @(pre)create_msr_matrix
 @precision SINGLE DOUBLE
     double zero = 0.0;
 @precision SCOMPLEX DCOMPLEX
-    doublecomplex zero = {0.0, 0.0};
+    @(type) zero = {0.0, 0.0};
 @precision !
 
     if ( !N_update ) return;
@@ -263,9 +263,9 @@ p@(pre)gsmv_AXglobal(int_t m, int_t update[], @(type) val[], int_t bindx[],
                 @(type) X[], @(type) ax[])
 {
     int_t i, j, k;
-@precision DCOMPLEX
-    doublecomplex zero = {0.0, 0.0};
-    doublecomplex temp;
+@precision SCOMPLEX DCOMPLEX
+    @(type) zero = {0.0, 0.0};
+    @(type) temp;
 @precision !
 
     if ( m <= 0 ) return 0; /* number of rows (local) */
@@ -286,11 +286,11 @@ p@(pre)gsmv_AXglobal(int_t m, int_t update[], @(type) val[], int_t bindx[],
 @precision SCOMPLEX DCOMPLEX
 	for (k = bindx[i]; k < bindx[i+1]; ++k) {
 	    j = bindx[k];       /* column index */
-	    zz_mult(&temp, &val[k], &X[j]);
-	    z_add(&ax[i], &ax[i], &temp);
+	    @(pre)@(pre)_mult(&temp, &val[k], &X[j]);
+	    @(pre)_add(&ax[i], &ax[i], &temp);
 	}
-	zz_mult(&temp, &val[i], &X[update[i]]); /* diagonal */
-	z_add(&ax[i], &ax[i], &temp);
+	@(pre)@(pre)_mult(&temp, &val[i], &X[update[i]]); /* diagonal */
+	@(pre)_add(&ax[i], &ax[i], &temp);
 @precision !
     }
     return 0;
@@ -350,8 +350,10 @@ static void @(pre)PrintMSRmatrix
     printf("(%2d) MSR submatrix has %d rows -->\n", iam, m);
 @precision SINGLE DOUBLE
     Print@(type)5("val", nnzp1, val);
-@precision SCOMPLEX DCOMPLEX
+@precision DCOMPLEX
     PrintDoublecomplex("val", nnzp1, val);
+@precision SCOMPLEX
+    PrintComplex("val", nnzp1, val);
 @precision !
     PrintInt10("bindx", nnzp1, bindx);
 }

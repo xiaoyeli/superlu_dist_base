@@ -1114,11 +1114,11 @@ p@(pre)Compute_Diag_Inv(int_t n, @(pre)LUstruct_t *LUstruct,gridinfo_t *grid,
 @precision SCOMPLEX DCOMPLEX
 		      Linv[j*knsupc+j] = one;
 		      for (i=j+1 ; i<knsupc; i++){
-		  	  z_copy(&Linv[j*knsupc+i],&lusup[j*nsupr+i]);
+		  	  @(pre)_copy(&Linv[j*knsupc+i],&lusup[j*nsupr+i]);
 		      }
 
 		      for (i=0 ; i<j+1; i++){
-		          z_copy(&Uinv[j*knsupc+i],&lusup[j*nsupr+i]);
+		          @(pre)_copy(&Uinv[j*knsupc+i],&lusup[j*nsupr+i]);
 	              }
 @precision !
  		  }
@@ -2271,7 +2271,7 @@ t1 = SuperLU_timer_();
 @precision SINGLE DOUBLE
 				x[ii+i] = rtemp_loc[i];
 @precision SCOMPLEX DCOMPLEX
-				z_copy(&x[ii+i],&rtemp_loc[i]);
+				@(pre)_copy(&x[ii+i],&rtemp_loc[i]);
 @precision !
 			}
 
@@ -2629,7 +2629,7 @@ t1 = SuperLU_timer_();
 @precision SINGLE DOUBLE
 							x[ii+i] = rtemp_loc[i];
 @precision SCOMPLEX DCOMPLEX
-							z_copy(&x[ii+i],&rtemp_loc[i]);
+							@(pre)_copy(&x[ii+i],&rtemp_loc[i]);
 @precision !
 						}
 					} else{ /* Llu->innv == 0 */
@@ -3114,7 +3114,7 @@ if (get_acc_solve()){  /* GPU trisolve*/
 @precision SINGLE DOUBLE
 					x[ii+i] = rtemp_loc[i];
 @precision SCOMPLEX DCOMPLEX
-					z_copy(&x[ii+i],&rtemp_loc[i]);
+					@(pre)_copy(&x[ii+i],&rtemp_loc[i]);
 @precision !
 				}
 			}else{
@@ -3358,7 +3358,7 @@ for (i=0;i<nroot_send;i++){
 @precision SINGLE DOUBLE
 					x[ii+i] = rtemp_loc[i];
 @precision SCOMPLEX DCOMPLEX
-					z_copy(&x[ii+i],&rtemp_loc[i]);
+					@(pre)_copy(&x[ii+i],&rtemp_loc[i]);
 @precision !
 				}
 			    }else{ /* Llu->inv == 0 */

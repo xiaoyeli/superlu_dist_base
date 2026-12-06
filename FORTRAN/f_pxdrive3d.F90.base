@@ -51,6 +51,9 @@
 @precision DCOMPLEX
       double complex  values(maxnz), b(maxn), xtrue(maxn)
       real*8 berr(maxnrhs)
+@precision SCOMPLEX
+      complex  values(maxnz), b(maxn), xtrue(maxn)
+      real*4 berr(maxnrhs)
 @precision !
 #if (XSDK_INDEX_SIZE==64)
       integer*8 nnz
