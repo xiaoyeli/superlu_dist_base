@@ -442,7 +442,7 @@ void p@(pre)gstrs1(superlu_dist_options_t *options, int_t n,
 @precision SINGLE DOUBLE
 		      x[i + ii + j*knsupc] += tempv[i + j*knsupc];
 @precision SCOMPLEX DCOMPLEX
-		      z_add(&x[i + ii + j*knsupc], &x[i + ii + j*knsupc],
+		      @(pre)_add(&x[i + ii + j*knsupc], &x[i + ii + j*knsupc],
 			    &tempv[i + j*knsupc]);
 @precision !
 
@@ -857,7 +857,7 @@ void p@(pre)gstrs1(superlu_dist_options_t *options, int_t n,
 @precision SINGLE DOUBLE
 			x[i + ii + j*knsupc] += tempv[i + j*knsupc];
 @precision SCOMPLEX DCOMPLEX
-			z_add(&x[i + ii + j*knsupc], &x[i + ii + j*knsupc],
+			@(pre)_add(&x[i + ii + j*knsupc], &x[i + ii + j*knsupc],
 			      &tempv[i + j*knsupc]);
 @precision !
 

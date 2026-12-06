@@ -175,7 +175,7 @@ float
 @precision SINGLE DOUBLE
     @(type) zero = 0.0;
 @precision SCOMPLEX DCOMPLEX
-    doublecomplex zero = {0.0, 0.0};
+    @(type) zero = {0.0, 0.0};
 @precision !
     int_t  ldaspa;     /* LDA of SPA */
     int_t iword, @(pre)word;

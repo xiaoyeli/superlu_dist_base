@@ -955,8 +955,8 @@ void gemm_device_@(pre)lsum_fmod(
                     FMA(rA[m], rB[n], rC[n][m]);
 @precision SCOMPLEX DCOMPLEX
                     @(type) ctemp;
-	                zz_mult(&ctemp, &rA[m], &rB[n]);
-	                z_add(&rC[n][m], &rC[n][m], &ctemp);
+	                @(pre)@(pre)_mult(&ctemp, &rA[m], &rB[n]);
+	                @(pre)_add(&rC[n][m], &rC[n][m], &ctemp);
 @precision !
                 }
             }
@@ -1006,8 +1006,8 @@ void gemm_device_@(pre)lsum_fmod(
                 FMA(rA[m], rB[n], rC[n][m]);
 @precision SCOMPLEX DCOMPLEX
                 @(type) ctemp;
-                zz_mult(&ctemp, &rA[m], &rB[n]);
-                z_add(&rC[n][m], &rC[n][m], &ctemp);
+                @(pre)@(pre)_mult(&ctemp, &rA[m], &rB[n]);
+                @(pre)_add(&rC[n][m], &rC[n][m], &ctemp);
 @precision !
 
             }
@@ -1177,8 +1177,8 @@ void gemm_device_@(pre)lsum_bmod_stridedB(
                     FMA(rA[m], rB[n], rC[n][m]);
 @precision SCOMPLEX DCOMPLEX
                     @(type) ctemp;
-	                zz_mult(&ctemp, &rA[m], &rB[n]);
-	                z_add(&rC[n][m], &rC[n][m], &ctemp);
+	                @(pre)@(pre)_mult(&ctemp, &rA[m], &rB[n]);
+	                @(pre)_add(&rC[n][m], &rC[n][m], &ctemp);
 @precision !
                 }
             }
@@ -1228,8 +1228,8 @@ void gemm_device_@(pre)lsum_bmod_stridedB(
                 FMA(rA[m], rB[n], rC[n][m]);
 @precision SCOMPLEX DCOMPLEX
                 @(type) ctemp;
-                zz_mult(&ctemp, &rA[m], &rB[n]);
-                z_add(&rC[n][m], &rC[n][m], &ctemp);
+                @(pre)@(pre)_mult(&ctemp, &rA[m], &rB[n]);
+                @(pre)_add(&rC[n][m], &rC[n][m], &ctemp);
 @precision !
             }
         }
@@ -2800,8 +2800,8 @@ __global__ void @(pre)lsum_fmod_inv_gpu_mrhs_nvshmem
                     temp1 += Linv[l * knsupc + i] * x[ii + l+ j*knsupc];
 @precision SCOMPLEX DCOMPLEX
                     @(type) ctemp;
-                    zz_mult(&ctemp, &Linv[l * knsupc + i], &x[ii + l+ j*knsupc]);
-                    z_add(&temp1, &temp1, &ctemp);
+                    @(pre)@(pre)_mult(&ctemp, &Linv[l * knsupc + i], &x[ii + l+ j*knsupc]);
+                    @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
 
                 }
@@ -2939,8 +2939,8 @@ __global__ void @(pre)lsum_fmod_inv_gpu_mrhs_nvshmem
                         temp1 += lusup[luptr_tmp1 + l * nsupr + i] * @(pre)ready_x[l + maxrecvsz * keep_lk + j * knsupc];
 @precision SCOMPLEX DCOMPLEX
                         @(type) ctemp;
-                        zz_mult(&ctemp, &lusup[luptr_tmp1 + l * nsupr + i], &@(pre)ready_x[l + maxrecvsz * keep_lk + j * knsupc]);
-                        z_add(&temp1, &temp1, &ctemp);
+                        @(pre)@(pre)_mult(&ctemp, &lusup[luptr_tmp1 + l * nsupr + i], &@(pre)ready_x[l + maxrecvsz * keep_lk + j * knsupc]);
+                        @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
                         //temp1+= lusup[luptr_tmp1+l*nsupr+i]*x[ii+j*knsupc+l];
                     }
@@ -3300,8 +3300,8 @@ __global__ void @(pre)lsum_fmod_inv_gpu_mrhs
                                 temp1+=  Linv[l*knsupc+i]*x[ii+l+ j*knsupc];
 @precision SCOMPLEX DCOMPLEX
                                 @(type) ctemp;
-                                zz_mult(&ctemp, &Linv[l*knsupc+i], &x[ii+l+ j*knsupc]);
-                                z_add(&temp1, &temp1, &ctemp);
+                                @(pre)@(pre)_mult(&ctemp, &Linv[l*knsupc+i], &x[ii+l+ j*knsupc]);
+                                @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
 
                             }
@@ -3421,8 +3421,8 @@ __global__ void @(pre)lsum_fmod_inv_gpu_mrhs
                             temp1+=  lusup[luptr_tmp1+l*nsupr+i]*x[ii+j*knsupc+l];
 @precision SCOMPLEX DCOMPLEX
                             @(type) ctemp;
-                            zz_mult(&ctemp, &lusup[luptr_tmp1+l*nsupr+i], &x[ii+j*knsupc+l]);
-                            z_add(&temp1, &temp1, &ctemp);
+                            @(pre)@(pre)_mult(&ctemp, &lusup[luptr_tmp1+l*nsupr+i], &x[ii+j*knsupc+l]);
+                            @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
                         }
 @precision SINGLE DOUBLE
@@ -3770,8 +3770,8 @@ __global__ void @(pre)lsum_fmod_inv_gpu_1rhs_warp
                                 temp1+=  Linv[l*knsupc+i]*x[ii+l];
 @precision SCOMPLEX DCOMPLEX
                                 @(type) ctemp;
-                                zz_mult(&ctemp, &Linv[l*knsupc+i], &x[ii+l]);
-                                z_add(&temp1, &temp1, &ctemp);
+                                @(pre)@(pre)_mult(&ctemp, &Linv[l*knsupc+i], &x[ii+l]);
+                                @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
                             }
                             lsum[il+i]=temp1; //reuse lsum as temporary output as it's no longer accessed
@@ -3829,8 +3829,8 @@ __global__ void @(pre)lsum_fmod_inv_gpu_1rhs_warp
                             temp1+=  lusup[luptr_tmp1+l*nsupr+i]*x[ii+j*knsupc+l];
 @precision SCOMPLEX DCOMPLEX
                             @(type) ctemp;
-                            zz_mult(&ctemp, &lusup[luptr_tmp1+l*nsupr+i], &x[ii+j*knsupc+l]);
-                            z_add(&temp1, &temp1, &ctemp);
+                            @(pre)@(pre)_mult(&ctemp, &lusup[luptr_tmp1+l*nsupr+i], &x[ii+j*knsupc+l]);
+                            @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
                         }
 @precision SINGLE DOUBLE
@@ -4298,8 +4298,8 @@ int nowait   /* 1: dependencies already satisfied (level-synchronous launch) */
                                 temp1+=  Uinv[l*knsupc+i]*x[ii+l+ j*knsupc];
 @precision SCOMPLEX DCOMPLEX
                                 @(type) ctemp;
-                                zz_mult(&ctemp, &Uinv[l*knsupc+i], &x[ii+l+ j*knsupc]);
-                                z_add(&temp1, &temp1, &ctemp);
+                                @(pre)@(pre)_mult(&ctemp, &Uinv[l*knsupc+i], &x[ii+l+ j*knsupc]);
+                                @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
 							}
 							lsum[il+i+ j*knsupc]=temp1; //reuse lsum as temporary output as it's no longer accessed
@@ -4417,8 +4417,8 @@ int nowait   /* 1: dependencies already satisfied (level-synchronous launch) */
                             temp1+= lusup[luptr_tmp1+l*iknsupc+offset]*temp2[icol];
 @precision SCOMPLEX DCOMPLEX
                             @(type) ctemp;
-                            zz_mult(&ctemp, &lusup[luptr_tmp1+l*iknsupc+offset], &temp2[icol]);
-                            z_add(&temp1, &temp1, &ctemp);
+                            @(pre)@(pre)_mult(&ctemp, &lusup[luptr_tmp1+l*iknsupc+offset], &temp2[icol]);
+                            @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
 
                             // // if(offset==159 && ik==1)
@@ -4667,8 +4667,8 @@ int nowait   /* 1: dependencies already satisfied (level-synchronous launch) */
                     temp1+= lusup[luptr_tmp1+l*iknsupc+i]*x[icol+ii];
 @precision SCOMPLEX DCOMPLEX
                     @(type) ctemp;
-                    zz_mult(&ctemp, &lusup[luptr_tmp1+l*iknsupc+i], &x[icol+ii]);
-                    z_add(&temp1, &temp1, &ctemp);
+                    @(pre)@(pre)_mult(&ctemp, &lusup[luptr_tmp1+l*iknsupc+i], &x[icol+ii]);
+                    @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
 
                     // // if(offset==159 && ik==1)
@@ -4806,8 +4806,8 @@ int nowait   /* 1: dependencies already satisfied (level-synchronous launch) */
                         temp1+=  Uinv[l*iknsupc+i]*s_lsum[l];
 @precision SCOMPLEX DCOMPLEX
                         @(type) ctemp;
-                        zz_mult(&ctemp, &Uinv[l*iknsupc+i], &s_lsum[l]);
-                        z_add(&temp1, &temp1, &ctemp);
+                        @(pre)@(pre)_mult(&ctemp, &Uinv[l*iknsupc+i], &s_lsum[l]);
+                        @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
                     }
                     x[i + ii]=temp1; //reuse lsum as temporary output as it's no longer accessed
@@ -4959,8 +4959,8 @@ gridinfo_t *grid
                 temp1+= lusup[idx_s*LDA+l*LDA+i]*x[icol+ii];
 @precision SCOMPLEX DCOMPLEX
                 @(type) ctemp;
-                zz_mult(&ctemp, &lusup[idx_s*LDA+l*LDA+i], &x[icol+ii]);
-                z_add(&temp1, &temp1, &ctemp);
+                @(pre)@(pre)_mult(&ctemp, &lusup[idx_s*LDA+l*LDA+i], &x[icol+ii]);
+                @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
                   // // if(offset==159 && ik==1)
                   // if(lk==8 )
@@ -5036,8 +5036,8 @@ gridinfo_t *grid
                          temp1+=  Uinv[l*iknsupc+i]*x[ii+l];
 @precision SCOMPLEX DCOMPLEX
                          @(type) ctemp;
-                         zz_mult(&ctemp, &Uinv[l*iknsupc+i], &x[ii+l]);
-                         z_add(&temp1, &temp1, &ctemp);
+                         @(pre)@(pre)_mult(&ctemp, &Uinv[l*iknsupc+i], &x[ii+l]);
+                         @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
                       }
                       s_lsum[i]=temp1; //reuse lsum as temporary output as it's no longer accessed
@@ -5096,8 +5096,8 @@ gridinfo_t *grid
                     temp1+=  Uinv[l*iknsupc+i]*s_lsum[l];
 @precision SCOMPLEX DCOMPLEX
                     @(type) ctemp;
-                    zz_mult(&ctemp, &Uinv[l*iknsupc+i], &s_lsum[l]);
-                    z_add(&temp1, &temp1, &ctemp);
+                    @(pre)@(pre)_mult(&ctemp, &Uinv[l*iknsupc+i], &s_lsum[l]);
+                    @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
 
                   }
@@ -5276,8 +5276,8 @@ int nowait   /* 1: dependencies already satisfied (level-synchronous launch) */
                                 temp1+=  Uinv[l*knsupc+i]*x[ii+l];
 @precision SCOMPLEX DCOMPLEX
                                 @(type) ctemp;
-                                zz_mult(&ctemp, &Uinv[l*knsupc+i], &x[ii+l]);
-                                z_add(&temp1, &temp1, &ctemp);
+                                @(pre)@(pre)_mult(&ctemp, &Uinv[l*knsupc+i], &x[ii+l]);
+                                @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
 							}
 							lsum[il+i]=temp1; //reuse lsum as temporary output as it's no longer accessed
@@ -5361,8 +5361,8 @@ int nowait   /* 1: dependencies already satisfied (level-synchronous launch) */
                             temp1+= lusup[luptr_tmp1+l*iknsupc+offset]*x[icol+ii];
 @precision SCOMPLEX DCOMPLEX
                             @(type) ctemp;
-                            zz_mult(&ctemp, &lusup[luptr_tmp1+l*iknsupc+offset], &x[icol+ii]);
-                            z_add(&temp1, &temp1, &ctemp);
+                            @(pre)@(pre)_mult(&ctemp, &lusup[luptr_tmp1+l*iknsupc+offset], &x[icol+ii]);
+                            @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
                             // // if(offset==159 && ik==1)
                             // if(lk==2 && ik==1)
@@ -5598,8 +5598,8 @@ int nowait   /* 1: dependencies already satisfied (level-synchronous launch) */
                     temp1+=  Uinv[l*knsupc+i]*x[ii+l+ j*knsupc];
 @precision SCOMPLEX DCOMPLEX
                     @(type) ctemp;
-                    zz_mult(&ctemp, &Uinv[l*knsupc+i], &x[ii+l+ j*knsupc]);
-                    z_add(&temp1, &temp1, &ctemp);
+                    @(pre)@(pre)_mult(&ctemp, &Uinv[l*knsupc+i], &x[ii+l+ j*knsupc]);
+                    @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
 
                  }
@@ -5741,8 +5741,8 @@ int nowait   /* 1: dependencies already satisfied (level-synchronous launch) */
                     temp1+= lusup[luptr_tmp1+l*iknsupc+offset]*temp2[icol];
 @precision SCOMPLEX DCOMPLEX
                     @(type) ctemp;
-                    zz_mult(&ctemp, &lusup[luptr_tmp1+l*iknsupc+offset], &temp2[icol]);
-                    z_add(&temp1, &temp1, &ctemp);
+                    @(pre)@(pre)_mult(&ctemp, &lusup[luptr_tmp1+l*iknsupc+offset], &temp2[icol]);
+                    @(pre)_add(&temp1, &temp1, &ctemp);
 @precision !
                      // // if(offset==159 && ik==1)
                      // if(lk==2 && ik==1)

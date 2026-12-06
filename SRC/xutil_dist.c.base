@@ -294,8 +294,10 @@ int @(pre)Print_CompRowLoc_Matrix_dist(SuperMatrix *A)
     if ( (dp = (@(type) *) Astore->nzval) != NULL )
 @precision SINGLE DOUBLE
         Print@(type)5("nzval", nnz_loc, dp);
-@precision SCOMPLEX DCOMPLEX
+@precision DCOMPLEX
         PrintDoublecomplex("nzval", nnz_loc, dp);
+@precision SCOMPLEX
+        PrintComplex("nzval", nnz_loc, dp);
 @precision !
     printf("==== end CompRowLoc matrix\n");
     return 0;
@@ -319,8 +321,10 @@ int file_@(pre)Print_CompRowLoc_Matrix_dist(FILE *fp, SuperMatrix *A)
     if ( (dp = (@(type) *) Astore->nzval) != NULL )
 @precision SINGLE DOUBLE
         file_Print@(type)5(fp, "nzval", nnz_loc, dp);
-@precision SCOMPLEX DCOMPLEX
+@precision DCOMPLEX
         file_PrintDoublecomplex(fp, "nzval", nnz_loc, dp);
+@precision SCOMPLEX
+        file_PrintComplex(fp, "nzval", nnz_loc, dp);
 @precision !
     fprintf(fp, "==== end CompRowLoc matrix\n");
     return 0;
@@ -792,8 +796,11 @@ int file_Print@(type)5(FILE *fp, char *name, int_t len, @(type) *x)
     fprintf(fp, "\n");
     return 0;
 }
-@precision SCOMPLEX DCOMPLEX
+@precision DCOMPLEX
 void PrintDoublecomplex(char *name, int_t len, doublecomplex *x)
+@precision SCOMPLEX
+void PrintComplex(char *name, int_t len, complex *x)
+@precision SCOMPLEX DCOMPLEX
 {
     register int_t i;
 
@@ -802,7 +809,11 @@ void PrintDoublecomplex(char *name, int_t len, doublecomplex *x)
 	printf("\t" IFMT "\t%.4f\t%.4f\n", i, x[i].r, x[i].i);
 }
 
+@precision DCOMPLEX
 int file_PrintDoublecomplex(FILE *fp, char *name, int_t len, doublecomplex *x)
+@precision SCOMPLEX
+int file_PrintComplex(FILE *fp, char *name, int_t len, complex *x)
+@precision SCOMPLEX DCOMPLEX
 {
     register int_t i;
 
@@ -944,8 +955,10 @@ void @(pre)PrintLblocks(int iam, int_t nsupers, gridinfo_t *grid,
 		for (j = 0; j < nsupc; ++j) {
 @precision SINGLE DOUBLE
 		    Print@(type)5("nzval", len, &nzval[r + j*nsupr]);
-@precision SCOMPLEX DCOMPLEX
+@precision DCOMPLEX
 		    PrintDoublecomplex("nzval", len, &nzval[r + j*nsupr]);
+@precision SCOMPLEX
+		    PrintComplex("nzval", len, &nzval[r + j*nsupr]);
 @precision !
 		}
 		k += LB_DESCRIPTOR + len;
@@ -1598,8 +1611,10 @@ void @(pre)PrintUblocks(int iam, int_t nsupers, gridinfo_t *grid,
 		PrintInt10("fstnz", nsupc, &index[k+UB_DESCRIPTOR]);
 @precision SINGLE DOUBLE
 		Print@(type)5("nzval", len, &nzval[r]);
-@precision SCOMPLEX DCOMPLEX
+@precision DCOMPLEX
 		PrintDoublecomplex("nzval", len, &nzval[r]);
+@precision SCOMPLEX
+		PrintComplex("nzval", len, &nzval[r]);
 @precision !
 		k += UB_DESCRIPTOR + nsupc;
 		r += len;

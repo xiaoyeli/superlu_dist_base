@@ -1223,9 +1223,12 @@ extern int   file_Printfloat5(FILE *, char *, int_t, @(type) *);
 @precision DOUBLE
 extern void  Printdouble5(char *, int_t, @(type) *);
 extern int   file_Printdouble5(FILE *, char *, int_t, @(type) *);
-@precision SCOMPLEX DCOMPLEX
+@precision DCOMPLEX
 extern void  PrintDoublecomplex(char *, int_t, doublecomplex *);
 extern int   file_PrintDoublecomplex(FILE *fp, char *, int_t, doublecomplex *);
+@precision SCOMPLEX
+extern void  PrintComplex(char *, int_t, complex *);
+extern int   file_PrintComplex(FILE *fp, char *, int_t, complex *);
 @precision !
 
 extern void @(pre)GenCOOLblocks(int, int_t, gridinfo_t*,

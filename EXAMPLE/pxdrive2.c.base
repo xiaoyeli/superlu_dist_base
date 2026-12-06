@@ -172,7 +172,7 @@ int main(int argc, char *argv[])
         options.PrintStat = YES;
      */
     set_default_options_dist(&options);
-@precision SINGLE SCOMOPLEX
+@precision SINGLE SCOMPLEX
     options.IterRefine = SLU_SINGLE;
 @precision !
 

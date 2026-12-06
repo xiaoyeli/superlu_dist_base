@@ -968,7 +968,7 @@ int_t @(pre)reduceAncestors3d(int_t sender, int_t receiver,
 @precision SINGLE DOUBLE
     double alpha = 1.0, beta = 1.0;
 @precision SCOMPLEX DCOMPLEX
-    doublecomplex alpha = {1.0, 0.0}, beta = {1.0, 0.0};
+    @(type) alpha = {1.0, 0.0}, beta = {1.0, 0.0};
 @precision !
     int_t myGrid = grid3d->zscp.Iam;
 
@@ -1003,7 +1003,7 @@ int_t @(pre)gatherFactoredLU(int_t sender, int_t receiver,
 @precision SINGLE DOUBLE
     double alpha = 0.0, beta = 1.0;
 @precision SCOMPLEX DCOMPLEX
-    doublecomplex alpha = {0.0, 0.0}, beta = {1.0, 0.0};
+    @(type) alpha = {0.0, 0.0}, beta = {1.0, 0.0};
 @precision !
     @(type) * Lval_buf  = LUvsb->Lval_buf;
     @(type) * Uval_buf  = LUvsb->Uval_buf;

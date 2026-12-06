@@ -203,7 +203,7 @@ sp_@(pre)trsv_dist(char *uplo, char *trans, char *diag, SuperMatrix *L,
 			x[irow] -= work[i];	/* Scatter */
 			work[i] = 0.0;
 @precision SCOMPLEX DCOMPLEX
-			z_sub(&x[irow], &x[irow], &work[i]); /* Scatter */
+			@(pre)_sub(&x[irow], &x[irow], &work[i]); /* Scatter */
 			work[i] = comp_zero;
 @precision !
 		    }
@@ -307,7 +307,7 @@ sp_@(pre)trsv_dist(char *uplo, char *trans, char *diag, SuperMatrix *L,
 			x[jcol] -= x[irow] * Lval[i];
 @precision SCOMPLEX DCOMPLEX
 			@(pre)@(pre)_mult(&comp_temp, &x[irow], &Lval[i]);
-		    	z_sub(&x[jcol], &x[jcol], &comp_temp);
+		    	@(pre)_sub(&x[jcol], &x[jcol], &comp_temp);
 @precision !
 			iptr++;
 		    }
@@ -581,7 +581,7 @@ sp_@(pre)gemv_dist(char *trans, @(type) alpha, SuperMatrix *A, @(type) *x,
 		if (x[jx] != 0.) {
 		    temp = alpha * x[jx];
 @precision SCOMPLEX DCOMPLEX
-		if ( !z_eq(&x[jx], &zero) ) {
+		if ( !@(pre)_eq(&x[jx], &zero) ) {
 		    @(pre)@(pre)_mult(&temp, &alpha, &x[jx]);
 @precision !
 		    for (i = Astore->colptr[j]; i < Astore->colptr[j+1]; ++i) {

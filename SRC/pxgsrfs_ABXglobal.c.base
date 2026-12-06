@@ -255,8 +255,10 @@ p@(pre)gsrfs_ABXglobal(superlu_dist_options_t *options, int_t n,
 	p@(pre)gsmv_AXglobal(N_update, update, val, bindx, dwork, ax);
 @precision SINGLE DOUBLE
 	Print@(type)5("Mult A*x", N_update, ax);
-@precision SCOMPLEX DCOMPLEX
+@precision DCOMPLEX
 	PrintDoublecomplex("Mult A*x", N_update, ax);
+@precision SCOMPLEX
+	PrintComplex("Mult A*x", N_update, ax);
 @precision !
 	SUPERLU_FREE(dwork);
     }
@@ -319,7 +321,7 @@ p@(pre)gsrfs_ABXglobal(superlu_dist_options_t *options, int_t n,
 @precision SINGLE DOUBLE
 	    for (i = 0; i < N_update; ++i) R[i] = b[i] - ax[i];
 @precision SCOMPLEX DCOMPLEX
-	    for (i = 0; i < N_update; ++i) z_sub(&R[i], &b[i], &ax[i]);
+	    for (i = 0; i < N_update; ++i) @(pre)_sub(&R[i], &b[i], &ax[i]);
 @precision !
 
 	    /* Compute abs(op(A))*abs(X) + abs(B). */
@@ -328,7 +330,7 @@ p@(pre)gsrfs_ABXglobal(superlu_dist_options_t *options, int_t n,
 	    for (i = 0; i < N_update; ++i) temp[i] += fabs(b[i]);
 @precision SCOMPLEX DCOMPLEX
 	    p@(pre)gsmv_AXglobal_abs(N_update, update, val, bindx, X_col, rwork);
-	    for (i = 0; i < N_update; ++i) rwork[i] += slud_z_abs1(&b[i]);
+	    for (i = 0; i < N_update; ++i) rwork[i] += slud_@(pre)_abs1(&b[i]);
 @precision !
 
 	    s = 0.0;
@@ -343,9 +345,9 @@ p@(pre)gsrfs_ABXglobal(superlu_dist_options_t *options, int_t n,
                 }
 @precision SCOMPLEX DCOMPLEX
 		if ( rwork[i] > safe2 ) {
-		    s = SUPERLU_MAX(s, slud_z_abs1(&R[i]) / rwork[i]);
+		    s = SUPERLU_MAX(s, slud_@(pre)_abs1(&R[i]) / rwork[i]);
 		} else if ( rwork[i] != 0.0 ) {
-		    s = SUPERLU_MAX(s, (safe1 + slud_z_abs1(&R[i])) / rwork[i]);
+		    s = SUPERLU_MAX(s, (safe1 + slud_@(pre)_abs1(&R[i])) / rwork[i]);
                 }
 @precision !
                 /* If temp[i] is exactly 0.0 (computed by PxGSMV), then
@@ -374,7 +376,7 @@ p@(pre)gsrfs_ABXglobal(superlu_dist_options_t *options, int_t n,
 @precision SINGLE DOUBLE
 				x_trs[i + ii] += dx_trs[i + ii];
 @precision SCOMPLEX DCOMPLEX
-				z_add(&x_trs[i + ii], &x_trs[i + ii],
+				@(pre)_add(&x_trs[i + ii], &x_trs[i + ii],
 				      &dx_trs[i + ii]);
 @precision !
 			}
