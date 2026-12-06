@@ -237,7 +237,7 @@ int main(int argc, char *argv[])
     if (iam == 0) {
 @precision DOUBLE
         nzval1[0] += 1.0e-8;
-@precision DCOMPLEX
+@precision SCOMPLEX DCOMPLEX
         nzval1[0].r += 1.0e-8; nzval1[0].i += 1.0e-8;
 @precision !
     }

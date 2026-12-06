@@ -38,6 +38,7 @@ single:	\
 	$(TGTSRC)/psgstrs.c \
 	$(TGTSRC)/sdistribute.c \
 	$(TGTSRC)/psdistribute.c \
+	$(TGTSRC)/psdistribute3d.c \
 	$(TGTSRC)/psdistribute-aux3d.c \
 	$(TGTSRC)/pssymbfact_distdata.c \
 	$(TGTSRC)/slangs_dist.c \
@@ -154,6 +155,8 @@ $(TGTSRC)/psgstrs.c:	$(SRC)/pxgstrs.c.base
 $(TGTSRC)/sdistribute.c:	$(SRC)/xdistribute.c.base
 	extract -b $? -o $@ precision=single
 $(TGTSRC)/psdistribute.c:	$(SRC)/pxdistribute.c.base
+	extract -b $? -o $@ precision=single
+$(TGTSRC)/psdistribute3d.c:	$(SRC)/pxdistribute3d.c.base
 	extract -b $? -o $@ precision=single
 $(TGTSRC)/psdistribute-aux3d.c:	$(SRC)/pxdistribute-aux3d.c.base
 	extract -b $? -o $@ precision=single
@@ -323,6 +326,7 @@ double:	\
 	$(TGTSRC)/pdgstrs.c \
 	$(TGTSRC)/ddistribute.c \
 	$(TGTSRC)/pddistribute.c \
+	$(TGTSRC)/pddistribute3d.c \
 	$(TGTSRC)/pddistribute-aux3d.c \
 	$(TGTSRC)/pdsymbfact_distdata.c \
 	$(TGTSRC)/dlangs_dist.c \
@@ -440,6 +444,8 @@ $(TGTSRC)/pdgstrs.c:	$(SRC)/pxgstrs.c.base
 $(TGTSRC)/ddistribute.c:	$(SRC)/xdistribute.c.base
 	extract -b $? -o $@ precision=double
 $(TGTSRC)/pddistribute.c:	$(SRC)/pxdistribute.c.base
+	extract -b $? -o $@ precision=double
+$(TGTSRC)/pddistribute3d.c:	$(SRC)/pxdistribute3d.c.base
 	extract -b $? -o $@ precision=double
 $(TGTSRC)/pddistribute-aux3d.c:	$(SRC)/pxdistribute-aux3d.c.base
 	extract -b $? -o $@ precision=double
@@ -613,6 +619,7 @@ dcomplex: \
 	$(TGTSRC)/pzgstrs.c \
 	$(TGTSRC)/zdistribute.c \
 	$(TGTSRC)/pzdistribute.c \
+	$(TGTSRC)/pzdistribute3d.c \
 	$(TGTSRC)/pzdistribute-aux3d.c \
 	$(TGTSRC)/pzsymbfact_distdata.c \
 	$(TGTSRC)/zlangs_dist.c \
@@ -734,6 +741,8 @@ $(TGTSRC)/pzgstrs.c:	$(SRC)/pxgstrs.c.base
 $(TGTSRC)/zdistribute.c:	$(SRC)/xdistribute.c.base
 	extract -b $? -o $@ precision=dcomplex
 $(TGTSRC)/pzdistribute.c:	$(SRC)/pxdistribute.c.base
+	extract -b $? -o $@ precision=dcomplex
+$(TGTSRC)/pzdistribute3d.c:	$(SRC)/pxdistribute3d.c.base
 	extract -b $? -o $@ precision=dcomplex
 $(TGTSRC)/pzdistribute-aux3d.c:	$(SRC)/pxdistribute-aux3d.c.base
 	extract -b $? -o $@ precision=dcomplex
@@ -907,6 +916,7 @@ scomplex: \
 	$(TGTSRC)/pcgstrs.c \
 	$(TGTSRC)/cdistribute.c \
 	$(TGTSRC)/pcdistribute.c \
+	$(TGTSRC)/pcdistribute3d.c \
 	$(TGTSRC)/pcdistribute-aux3d.c \
 	$(TGTSRC)/pcsymbfact_distdata.c \
 	$(TGTSRC)/clangs_dist.c \
@@ -1028,6 +1038,8 @@ $(TGTSRC)/pcgstrs.c:	$(SRC)/pxgstrs.c.base
 $(TGTSRC)/cdistribute.c:	$(SRC)/xdistribute.c.base
 	extract -b $? -o $@ precision=scomplex
 $(TGTSRC)/pcdistribute.c:	$(SRC)/pxdistribute.c.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/pcdistribute3d.c:	$(SRC)/pxdistribute3d.c.base
 	extract -b $? -o $@ precision=scomplex
 $(TGTSRC)/pcdistribute-aux3d.c:	$(SRC)/pxdistribute-aux3d.c.base
 	extract -b $? -o $@ precision=scomplex

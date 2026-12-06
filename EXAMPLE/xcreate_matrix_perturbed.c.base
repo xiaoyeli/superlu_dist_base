@@ -264,7 +264,7 @@ int @(pre)create_matrix_perturbed_postfix(SuperMatrix *A, int nrhs, @(type) **rh
     double t = SuperLU_timer_();
 @precision DOUBLE SINGLE
     if(!strcmp(postfix,"rua")){
-@precision DCOMPLEX
+@precision SCOMPLEX DCOMPLEX
     if(!strcmp(postfix,"cua")){
 @precision !
 		/* Read the matrix stored on disk in Harwell-Boeing format. */
