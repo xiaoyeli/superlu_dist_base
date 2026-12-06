@@ -57,7 +57,7 @@ void @(pre)gather_u(int_t num_u_blks,
 @precision SINGLE DOUBLE
     double zero = 0.0;
 @precision SCOMPLEX DCOMPLEX
-    doublecomplex zero = {0.0, 0.0};
+    @(type) zero = {0.0, 0.0};
 @precision !
 
 #ifdef _OPENMP

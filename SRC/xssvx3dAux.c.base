@@ -356,19 +356,19 @@ void @(pre)scale_distributed_matrix(int rowequ, int colequ, int_t m, int_t n,
 @precision SINGLE DOUBLE
                     dmin = SUPERLU_MIN(dmin, fabs(a[i]));
 @precision SCOMPLEX DCOMPLEX
-                    dmin = SUPERLU_MIN(dmin, slud_z_abs1(&a[i]));
+                    dmin = SUPERLU_MIN(dmin, slud_@(pre)_abs1(&a[i]));
 @precision !
                 else if (job == 4)
 @precision SINGLE DOUBLE
                     dsum += fabs(a[i]);
 @precision SCOMPLEX DCOMPLEX
-                    dsum += slud_z_abs1(&a[i]);
+                    dsum += slud_@(pre)_abs1(&a[i]);
 @precision !
                 else if (job == 5)
 @precision SINGLE DOUBLE
                     dprod *= fabs(a[i]);
 @precision SCOMPLEX DCOMPLEX
-                    dprod *= slud_z_abs1(&a[i]);
+                    dprod *= slud_@(pre)_abs1(&a[i]);
 @precision !
             }
 #endif

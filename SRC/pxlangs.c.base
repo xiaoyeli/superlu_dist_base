@@ -87,7 +87,7 @@ at the top-level directory.
 @precision SINGLE DOUBLE
 		value = SUPERLU_MAX( value, fabs(Aval[j]) );
 @precision SCOMPLEX DCOMPLEX
-		value = SUPERLU_MAX( value, slud_z_abs(&Aval[j]) );
+		value = SUPERLU_MAX( value, slud_@(pre)_abs(&Aval[j]) );
 @precision !
 	}
 

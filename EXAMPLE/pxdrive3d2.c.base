@@ -300,7 +300,7 @@ main (int argc, char *argv[])
        options.DiagInv           = NO;
      */
     set_default_options_dist (&options);
-@precision SINGLE SCOMOPLEX
+@precision SINGLE SCOMPLEX
     options.IterRefine = SLU_SINGLE;
 @precision !
 #if 0

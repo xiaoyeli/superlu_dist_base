@@ -1434,7 +1434,7 @@ void p@(pre)inf_norm_error(int iam, int_t n, int_t nrhs, @(type) x[], int_t ldx,
 	xnorm = SUPERLU_MAX(xnorm, fabs(x_work[i]));
         errcomp = SUPERLU_MAX(errcomp, derr / fabs(x_work[i]));
 @precision SCOMPLEX DCOMPLEX
-        z_sub(&temp, &x_work[i], &xtrue_work[i]);
+        @(pre)_sub(&temp, &x_work[i], &xtrue_work[i]);
 	err = SUPERLU_MAX(err, slud_@(pre)_abs(&temp));
 	xnorm = SUPERLU_MAX(xnorm, slud_@(pre)_abs(&x_work[i]));
         errcomp = SUPERLU_MAX(errcomp, slud_@(pre)_abs(&temp) / slud_@(pre)_abs(&x_work[i]) );

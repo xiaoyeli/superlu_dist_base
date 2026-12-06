@@ -332,7 +332,7 @@ p@(pre)gsmv
 @precision SINGLE DOUBLE
 		ax[i] += fabs(nzval[j]) * fabs(x[jcol]);
 @precision SCOMPLEX DCOMPLEX
-		ax_abs[i] += slud_z_abs1(&nzval[j]) * slud_z_abs1(&x[jcol]);
+		ax_abs[i] += slud_@(pre)_abs1(&nzval[j]) * slud_@(pre)_abs1(&x[jcol]);
 @precision !
 	    }
         }
@@ -349,7 +349,7 @@ p@(pre)gsmv
 @precision SINGLE DOUBLE
 	        ax[i] += fabs(nzval[j]) * fabs(val_torecv[jcol]);
 @precision SCOMPLEX DCOMPLEX
-	        ax_abs[i] += slud_z_abs1(&nzval[j]) * slud_z_abs(&val_torecv[jcol]);
+	        ax_abs[i] += slud_@(pre)_abs1(&nzval[j]) * slud_@(pre)_abs(&val_torecv[jcol]);
 @precision !
 	    }
 	}

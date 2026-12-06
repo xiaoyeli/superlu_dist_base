@@ -299,7 +299,7 @@ void @(pre)lsum_bmod
            j, jj, lk, lk1, nub, ub, uptr;
     int_t  *usub;
     @(type) *uval, *dest, *y;
-@precision SCOMPEX DCOMPLEX
+@precision SCOMPLEX DCOMPLEX
     @(type) temp;
 @precision !
     int_t  *lsub;
@@ -885,7 +885,7 @@ void @(pre)lsum_fmod_inv
 
 @precision SINGLE DOUBLE
 					lsum[il+irow + j*iknsupc+sizelsum*thread_id] -= rtemp_loc[nbrow_ref+i + j*nbrow];
-@precision SCOMPEX DCOMPLEX
+@precision SCOMPLEX DCOMPLEX
 					@(pre)_sub(&lsum[il+irow + j*iknsupc+sizelsum*thread_id],
 						  &lsum[il+irow + j*iknsupc+sizelsum*thread_id],
 						  &rtemp_loc[nbrow_ref+i + j*nbrow]);
