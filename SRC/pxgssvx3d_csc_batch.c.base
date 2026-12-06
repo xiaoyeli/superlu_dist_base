@@ -17,6 +17,9 @@ at the top-level directory.
  * Last update:
  */
 #include "superlu_ddefs.h"
+@precision SCOMPLEX
+#include "superlu_cdefs.h"
+@precision !
 #include "superlu_defs.h"
 #include "superlu_upacked.h"
 #include <stdbool.h>
