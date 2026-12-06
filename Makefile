@@ -594,6 +594,8 @@ dcomplex: \
 	$(TGTSRC)/zlustruct_gpu.h \
 	$(TGTSRC)/zsuperlu_gpu.cu \
 	$(TGTSRC)/superlu_zdefs.h \
+	$(TGTSRC)/dcomplex.h \
+	$(TGTSRC)/dcomplex_dist.c \
 	$(TGTSRC)/pzgstrf.c \
 	$(TGTSRC)/zstatic_schedule.c \
 	$(TGTSRC)/pzgstrf2.c \
@@ -692,6 +694,10 @@ $(TGTSRC)/zlustruct_gpu.h:	$(SRC)/xlustruct_gpu.h.base
 $(TGTSRC)/zsuperlu_gpu.cu:	$(SRC)/xsuperlu_gpu.cu.base
 	extract -b $? -o $@ precision=dcomplex
 $(TGTSRC)/superlu_zdefs.h:	$(SRC)/superlu_xdefs.h.base
+	extract -b $? -o $@ precision=dcomplex
+$(TGTSRC)/dcomplex.h:	$(SRC)/xcomplex.h.base
+	extract -b $? -o $@ precision=dcomplex
+$(TGTSRC)/dcomplex_dist.c:	$(SRC)/xcomplex_dist.c.base
 	extract -b $? -o $@ precision=dcomplex
 $(TGTSRC)/pzgstrf.c:	$(SRC)/pxgstrf.c.base
 	extract -b $? -o $@ precision=dcomplex
@@ -882,6 +888,8 @@ scomplex: \
 	$(TGTSRC)/clustruct_gpu.h \
 	$(TGTSRC)/csuperlu_gpu.cu \
 	$(TGTSRC)/superlu_cdefs.h \
+	$(TGTSRC)/scomplex.h \
+	$(TGTSRC)/scomplex_dist.c \
 	$(TGTSRC)/pcgstrf.c \
 	$(TGTSRC)/cstatic_schedule.c \
 	$(TGTSRC)/pcgstrf2.c \
@@ -980,6 +988,10 @@ $(TGTSRC)/clustruct_gpu.h:	$(SRC)/xlustruct_gpu.h.base
 $(TGTSRC)/csuperlu_gpu.cu:	$(SRC)/xsuperlu_gpu.cu.base
 	extract -b $? -o $@ precision=scomplex
 $(TGTSRC)/superlu_cdefs.h:	$(SRC)/superlu_xdefs.h.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/scomplex.h:	$(SRC)/xcomplex.h.base
+	extract -b $? -o $@ precision=scomplex
+$(TGTSRC)/scomplex_dist.c:	$(SRC)/xcomplex_dist.c.base
 	extract -b $? -o $@ precision=scomplex
 $(TGTSRC)/pcgstrf.c:	$(SRC)/pxgstrf.c.base
 	extract -b $? -o $@ precision=scomplex
