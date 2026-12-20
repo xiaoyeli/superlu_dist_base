@@ -234,13 +234,13 @@ if ( msg0 && msg2 ) {  /* L(:,k) and U(k,:) are not empty. */
 					      &dB[b_offset], ldu,
 					      &beta, &dC[c_offset],
 @precision SCOMPLEX DCOMPLEX
- 					      (const gpuDoubleComplex*) &alpha,
-					      (const gpuDoubleComplex*) dA,
+ 					      (const @(gputype)*) &alpha,
+					      (const @(gputype)*) dA,
 					      nbrow,
-					      (const gpuDoubleComplex*) &dB[b_offset],
+					      (const @(gputype)*) &dB[b_offset],
 					      ldu,
-					      (const gpuDoubleComplex*) &beta,
-					      (gpuDoubleComplex*)&dC[c_offset],
+					      (const @(gputype)*) &beta,
+					      (@(gputype)*)&dC[c_offset],
 @precision !
                                               nbrow)
 				  );

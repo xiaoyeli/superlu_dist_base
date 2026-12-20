@@ -45,6 +45,7 @@
 	@define mod_pre	 @s@
 	@define MOD_PRE	 @S@
 	@define type @complex@
+	@define gputype @gpuComplex@
 	@define TYPE @COMPLEX@
 	@define pre @c@
 	@define PRE @C@
@@ -63,6 +64,7 @@
 	@define mod_pre	 @d@
 	@define MOD_PRE	 @D@
 	@define type @doublecomplex@
+	@define gputype @gpuDoubleComplex@
 	@define TYPE @DOUBLE COMPLEX@
 	@define pre @z@
 	@define PRE @Z@

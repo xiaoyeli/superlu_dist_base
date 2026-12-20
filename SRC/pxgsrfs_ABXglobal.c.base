@@ -146,7 +146,7 @@ p@(pre)gsrfs_ABXglobal(superlu_dist_options_t *options, int_t n,
     @(type) *b, *ax, *R, *B_col, *temp, *work, *X_col,
            *x_trs, *dx_trs;
 @precision SCOMPLEX DCOMPLEX
-    double *rwork;
+    @(mod_type) *rwork;
     int_t notran;
 @precision !
     int_t count, ii, j, jj, k, knsupc, lk, lwork,
@@ -234,7 +234,7 @@ p@(pre)gsrfs_ABXglobal(superlu_dist_options_t *options, int_t n,
     b      = x_trs + ii;
     temp   = b + k;
 @precision SCOMPLEX DCOMPLEX
-    if ( !(rwork = SUPERLU_MALLOC(N_update * sizeof(double))) )
+    if ( !(rwork = SUPERLU_MALLOC(N_update * sizeof(@(mod_type)))) )
 	ABORT("Malloc fails for rwork[]");
 @precision !
 

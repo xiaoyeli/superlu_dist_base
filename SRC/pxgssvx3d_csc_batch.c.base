@@ -498,8 +498,8 @@ p@(pre)gssvx3d_csc_batch(
 @precision SCOMPLEX DCOMPLEX
 	    for (i = 0; i < m; ++i) rn = SUPERLU_MAX( rn, slud_@(pre)_abs1( &b[k*m_big + d*m + i]) );
 @precision !
-	    Berrs[d][k] = rn / bn;
-	    x += ldX[d]; /* move to next x */
+            errs[d][k] = ( bn > 0.0 ) ? rn / bn : rn; /* b = 0: absolute residual, so the exact x = 0 gives 0, not 0/0 */
+            x += ldX[d]; /* move to next x */
 	} /* end for k ... */
 
 	/* Transform the solution matrix X to the solution of the
